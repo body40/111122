@@ -1,0 +1,68 @@
+/* Shared branded portrait treatment for every person on the About page. */
+.about-page img[src$="abdulelah.jpg"] { content: url('../images/team/abdulelah-cutout.png'); }
+.about-page img[src$="essam.jpg"] { content: url('../images/team/essam-cutout.png'); }
+.about-page img[src$="mike.jpg"] { content: url('../images/team/mike-cutout.png'); }
+.about-page img[src$="craig.jpg"] { content: url('../images/team/craig-cutout.png'); }
+.about-page img[src$="hisham.jpg"] { content: url('../images/team/hisham-cutout.png'); }
+
+.about-page .portrait-frame,
+.about-page .expert-photo {
+  isolation: isolate;
+  border: 1px solid rgba(255, 248, 237, 0.72);
+  background-color: #fff8e9;
+  background-image: url('../images/team/leadership-pattern.png');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  box-shadow: 22px 22px 0 rgba(7, 73, 74, 0.25), 0 24px 48px rgba(73, 47, 9, 0.16);
+}
+
+.about-page .portrait-frame::after,
+.about-page .expert-photo::after {
+  z-index: 2;
+  inset: auto 0 0;
+  height: 25%;
+  background: linear-gradient(to top, rgba(72, 42, 4, 0.18), transparent);
+  mix-blend-mode: normal;
+}
+
+.about-page .portrait-frame img,
+.about-page .expert-photo img {
+  z-index: 1;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 5;
+  object-fit: contain !important;
+  object-position: bottom center !important;
+  transform: scale(1.06);
+  transform-origin: bottom center;
+  filter: drop-shadow(0 16px 18px rgba(57, 38, 10, 0.2));
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.about-page .portrait-frame:hover img,
+.about-page .expert-photo:hover img {
+  transform: scale(1.095);
+  filter: drop-shadow(0 20px 22px rgba(57, 38, 10, 0.25));
+}
+
+@media (max-width: 580px) {
+  .about-page .portrait-frame,
+  .about-page .expert-photo {
+    width: min(100%, 360px);
+    border-radius: 30% 30% 20px 20px;
+    box-shadow: 12px 12px 0 rgba(7, 73, 74, 0.22), 0 18px 36px rgba(73, 47, 9, 0.14);
+  }
+
+  .about-page .portrait-frame img,
+  .about-page .expert-photo img {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page .portrait-frame img,
+  .about-page .expert-photo img {
+    transition: none;
+  }
+}

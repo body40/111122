@@ -1,0 +1,341 @@
+/* Preview-inspired look & feel, scoped to the About page only. */
+.about-page main {
+  --about-ink: #0a4e4e;
+  --about-deep: #073f42;
+  --about-coral: #ef815f;
+  --about-orange: #ff9b3f;
+  --about-yellow: #ffc13d;
+  --about-cyan: #bdebee;
+  --about-cream: #fff8ec;
+  position: relative;
+  overflow: hidden;
+  color: var(--about-cream);
+  background:
+    radial-gradient(circle at 92% 10%, rgba(255, 193, 61, .2), transparent 26rem),
+    radial-gradient(circle at 4% 56%, rgba(189, 235, 238, .14), transparent 30rem),
+    linear-gradient(155deg, var(--about-deep) 0%, #435b53 15%, #bc705c 31%, var(--about-coral) 58%, var(--about-orange) 100%);
+}
+
+.about-page main::before,
+.about-page main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.about-page main::before {
+  opacity: .19;
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 47px, rgba(255, 193, 61, .75) 48px 49px, transparent 50px 96px),
+    repeating-linear-gradient(-45deg, transparent 0 47px, rgba(189, 235, 238, .34) 48px 49px, transparent 50px 96px);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 36%, transparent 72%, #000);
+  mask-image: linear-gradient(to bottom, #000, transparent 36%, transparent 72%, #000);
+}
+
+.about-page main::after {
+  background:
+    radial-gradient(circle at 8% 16%, transparent 0 43px, rgba(255, 193, 61, .18) 44px 45px, transparent 46px 88px),
+    radial-gradient(circle at 92% 78%, transparent 0 58px, rgba(10, 78, 78, .14) 59px 60px, transparent 61px 120px);
+}
+
+.about-page main > * {
+  position: relative;
+  z-index: 1;
+}
+
+.about-page main .section,
+.about-page main .page-hero {
+  background: transparent !important;
+}
+
+.about-page main .section {
+  padding-block: clamp(68px, 8vw, 118px);
+}
+
+.about-page main .section + .section {
+  border-top: 1px solid rgba(255, 248, 236, .14);
+}
+
+.about-page main .container {
+  width: min(1160px, calc(100% - 40px));
+}
+
+.about-page .page-hero {
+  min-height: 760px;
+  padding: clamp(92px, 11vw, 150px) 0 96px;
+  display: flex;
+  align-items: center;
+}
+
+.about-page .page-hero-grid {
+  align-items: center;
+  gap: clamp(46px, 7vw, 92px);
+}
+
+.about-page .page-hero-copy h1 {
+  margin: 0 0 30px;
+  color: var(--about-cyan);
+  font-size: clamp(64px, 9vw, 126px);
+  font-weight: 800;
+  line-height: .92;
+  letter-spacing: -.055em;
+  text-shadow: 0 12px 34px rgba(5, 48, 49, .18);
+}
+
+.about-page .page-hero-copy p {
+  max-width: 760px;
+  color: rgba(255, 248, 236, .92);
+  font-size: clamp(17px, 1.55vw, 22px);
+  line-height: 1.95;
+}
+
+.about-page .page-hero-media {
+  position: relative;
+  overflow: hidden;
+  padding: 14px;
+  border: 2px solid rgba(255, 193, 61, .82);
+  border-radius: 52% 48% 46% 54% / 38% 44% 56% 62%;
+  background: var(--about-yellow);
+  box-shadow: 28px 30px 0 rgba(10, 78, 78, .2), 0 30px 70px rgba(6, 54, 55, .22);
+}
+
+.about-page .page-hero-media::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  z-index: 1;
+  border: 1px solid rgba(255, 248, 236, .55);
+  border-radius: inherit;
+}
+
+.about-page .page-hero-media img {
+  width: 100%;
+  min-height: 500px;
+  object-fit: cover;
+  border-radius: inherit;
+  filter: saturate(.92) contrast(1.03);
+}
+
+.about-page main .section-head {
+  margin-bottom: clamp(42px, 6vw, 76px);
+}
+
+.about-page main .section-head-center {
+  max-width: 900px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.about-page main .eyebrow {
+  display: inline-flex;
+  margin-bottom: 14px;
+  padding: 8px 16px;
+  border: 1px dashed var(--about-yellow);
+  border-radius: 999px;
+  color: var(--about-yellow);
+  background: rgba(10, 78, 78, .18);
+  font-weight: 800;
+}
+
+.about-page main .section-head h2 {
+  color: var(--about-cyan);
+  font-size: clamp(36px, 5vw, 70px);
+  line-height: 1.18;
+  letter-spacing: -.035em;
+}
+
+.about-page main .section-head p,
+.about-page main .intro-p {
+  color: rgba(255, 248, 236, .9);
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+.about-page main .cards-grid {
+  gap: clamp(22px, 3vw, 36px);
+}
+
+.about-page main .about-card,
+.about-page main .info-step {
+  overflow: hidden;
+  border: 1px solid rgba(255, 248, 236, .32) !important;
+  border-radius: 32px !important;
+  color: var(--about-cream);
+  background: rgba(255, 248, 236, .09) !important;
+  box-shadow: 0 22px 55px rgba(6, 54, 55, .13) !important;
+  backdrop-filter: blur(9px);
+}
+
+.about-page main .about-card::before {
+  background: linear-gradient(135deg, rgba(255, 193, 61, .22), transparent 52%, rgba(189, 235, 238, .16)) !important;
+}
+
+.about-page main .about-card:hover,
+.about-page main .info-step:hover {
+  border-color: var(--about-yellow) !important;
+  transform: translateY(-8px) !important;
+  box-shadow: 0 30px 65px rgba(6, 54, 55, .22) !important;
+}
+
+.about-page main .about-card h3,
+.about-page main .info-step h4,
+.about-page main .experts-criteria h3 {
+  color: var(--about-yellow) !important;
+}
+
+.about-page main .about-card p,
+.about-page main .about-card li,
+.about-page main .info-step p {
+  color: rgba(255, 248, 236, .9) !important;
+}
+
+.about-page main .card-icon-container,
+.about-page main .info-step-num {
+  color: var(--about-deep) !important;
+  background: var(--about-yellow) !important;
+  border-color: rgba(255, 248, 236, .72) !important;
+  box-shadow: none !important;
+}
+
+.about-page main .card-icon {
+  color: var(--about-deep) !important;
+  stroke: currentColor;
+}
+
+.about-page main .vision-mission-grid .about-card,
+.about-page main .values-grid .about-card,
+.about-page main .why-grid .about-card {
+  min-height: 100%;
+}
+
+.about-page main .team-swap-grid,
+.about-page main .experts-swap-grid {
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+.about-page main .story-card {
+  display: grid;
+  grid-template-columns: minmax(230px, .78fr) minmax(0, 1.45fr);
+  column-gap: clamp(28px, 5vw, 62px);
+  align-items: center;
+  padding: clamp(24px, 4vw, 48px) !important;
+  text-align: right;
+}
+
+.about-page main .team-img-container {
+  grid-row: 1 / span 4;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 2px solid var(--about-yellow) !important;
+  border-radius: 46% 46% 20px 20px !important;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 31%, rgba(239, 129, 95, .95) 32% 34%),
+    var(--about-yellow) !important;
+  box-shadow: 18px 18px 0 rgba(10, 78, 78, .18) !important;
+}
+
+.about-page main .team-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.about-page main .team-card-info h3 {
+  font-size: clamp(28px, 3.4vw, 46px) !important;
+}
+
+.about-page main .team-card-info .role {
+  color: var(--about-deep) !important;
+  font-weight: 800;
+}
+
+.about-page main .team-bullets li::before {
+  color: var(--about-yellow) !important;
+}
+
+.about-page main .read-more-btn {
+  justify-self: start;
+  color: var(--about-deep) !important;
+  border-color: var(--about-yellow) !important;
+  background: var(--about-yellow) !important;
+}
+
+.about-page main .experts-intro-section,
+.about-page main .experts-criteria,
+.about-page main .infographic-container {
+  border-color: rgba(255, 248, 236, .26) !important;
+  background: rgba(10, 78, 78, .15) !important;
+}
+
+.about-page main .team-modal {
+  color: var(--about-deep);
+}
+
+.about-page main .modal-content {
+  border: 1px solid rgba(255, 193, 61, .7);
+  background: #fff8ec;
+}
+
+@media (max-width: 900px) {
+  .about-page .page-hero {
+    min-height: auto;
+    padding-top: 76px;
+  }
+
+  .about-page .page-hero-copy h1 {
+    font-size: clamp(56px, 17vw, 92px);
+  }
+
+  .about-page .page-hero-media {
+    max-width: 570px;
+    margin-inline: auto;
+  }
+
+  .about-page main .story-card {
+    grid-template-columns: 1fr;
+  }
+
+  .about-page main .team-img-container {
+    grid-row: auto;
+    max-width: 420px;
+    margin: 0 auto 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-page main .container {
+    width: min(100% - 28px, 1160px);
+  }
+
+  .about-page .page-hero-copy h1 {
+    font-size: 58px;
+  }
+
+  .about-page .page-hero-copy p {
+    font-size: 16px;
+  }
+
+  .about-page .page-hero-media img {
+    min-height: 350px;
+  }
+
+  .about-page main .section-head h2 {
+    font-size: 36px;
+  }
+
+  .about-page main .about-card,
+  .about-page main .story-card {
+    border-radius: 24px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page main .about-card,
+  .about-page main .info-step {
+    transition: none !important;
+  }
+}

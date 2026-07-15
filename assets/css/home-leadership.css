@@ -1,0 +1,162 @@
+.home-page .team-swap-grid {
+    max-width: 1120px;
+    margin-inline: auto;
+}
+
+.home-page .team-swap-grid .team-swap-wrapper {
+    width: 100%;
+}
+
+.home-page .team-swap-grid .story-card {
+    display: grid;
+    grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+    gap: 18px clamp(34px, 5vw, 68px);
+    align-items: center;
+    width: 100%;
+    min-height: 610px;
+    padding: clamp(28px, 4vw, 52px) !important;
+    overflow: hidden;
+    border: 1px solid rgba(255, 248, 237, .4) !important;
+    border-radius: 38px !important;
+    color: #fff8ed;
+    background:
+        radial-gradient(circle at 88% 12%, rgba(255, 193, 59, .2), transparent 19rem),
+        linear-gradient(145deg, #d7755b, #ef805d 50%, #f39b49) !important;
+    box-shadow: 0 28px 70px rgba(7, 73, 74, .18) !important;
+}
+
+.home-page .team-swap-grid .team-img-container {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    min-height: 500px;
+    overflow: hidden;
+    border: 2px solid #ffc13b !important;
+    border-radius: 48% 48% 24px 24px !important;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 31%, rgba(239, 128, 93, .92) 32% 34%),
+        #ffc13b !important;
+    box-shadow: 20px 20px 0 rgba(7, 73, 74, .2) !important;
+}
+
+.home-page .team-swap-grid .team-img-container img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    object-fit: cover;
+    object-position: top center;
+    filter: saturate(.96) contrast(1.02);
+}
+
+.home-page .team-swap-grid .story-card > :not(.team-img-container) {
+    grid-column: 2;
+}
+
+.home-page .team-swap-grid .team-swap-wrapper:nth-child(even) .team-img-container {
+    grid-column: 2;
+}
+
+.home-page .team-swap-grid .team-swap-wrapper:nth-child(even) .story-card > :not(.team-img-container) {
+    grid-column: 1;
+}
+
+.home-page .team-swap-grid .team-card-info {
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 248, 237, .25);
+}
+
+.home-page .team-swap-grid .team-card-info h3 {
+    margin: 0 0 10px;
+    color: #ffc13b !important;
+    font-size: clamp(34px, 4.5vw, 58px) !important;
+    line-height: 1.15;
+}
+
+.home-page .team-swap-grid .role {
+    margin: 0;
+    color: #073f42 !important;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.8;
+}
+
+.home-page .team-swap-grid .team-bullets {
+    margin: 0;
+    padding-right: 22px;
+    color: #fff8ed;
+    line-height: 1.9;
+}
+
+.home-page .team-swap-grid .team-bullets li::marker {
+    color: #ffc13b;
+}
+
+.home-page .team-swap-grid .bio-preview {
+    margin: 0;
+    color: rgba(255, 248, 237, .92) !important;
+    font-size: 16px;
+    line-height: 1.95;
+}
+
+.home-page .team-swap-grid .read-more-btn {
+    justify-self: start;
+    min-width: 160px;
+    color: #073f42 !important;
+    border-color: #ffc13b !important;
+    background: #ffc13b !important;
+}
+
+@media (max-width: 850px) {
+    .home-page .team-swap-grid .story-card {
+        grid-template-columns: 1fr;
+        min-height: 0;
+        padding: 26px !important;
+    }
+
+    .home-page .team-swap-grid .team-img-container,
+    .home-page .team-swap-grid .team-swap-wrapper:nth-child(even) .team-img-container {
+        grid-column: 1;
+        grid-row: auto;
+        width: min(100%, 390px);
+        min-height: 440px;
+        margin: 0 auto 24px;
+    }
+
+    .home-page .team-swap-grid .story-card > :not(.team-img-container),
+    .home-page .team-swap-grid .team-swap-wrapper:nth-child(even) .story-card > :not(.team-img-container) {
+        grid-column: 1;
+    }
+
+    .home-page .team-swap-grid .team-img-container img {
+        min-height: 440px;
+    }
+}
+
+@media (max-width: 560px) {
+    .home-page .team-swap-grid .story-card {
+        padding: 18px !important;
+        border-radius: 26px !important;
+    }
+
+    .home-page .team-swap-grid .team-img-container,
+    .home-page .team-swap-grid .team-swap-wrapper:nth-child(even) .team-img-container {
+        width: min(92%, 310px);
+        min-height: 370px;
+        box-shadow: 12px 12px 0 rgba(7, 73, 74, .2) !important;
+    }
+
+    .home-page .team-swap-grid .team-img-container img {
+        min-height: 370px;
+    }
+
+    .home-page .team-swap-grid .team-card-info h3 {
+        font-size: 34px !important;
+    }
+
+    .home-page .team-swap-grid .bio-preview {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+}
